@@ -20,3 +20,6 @@ const swiper = new Swiper('.', {
   });
 
 
+
+import "trix"
+import "@rails/actiontext"

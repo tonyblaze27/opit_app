@@ -1,2 +1,7 @@
 @import 'bootstrap/scss/bootstrap';
 @import 'bootstrap-icons/font/bootstrap-icons';
+
+// you don't need to import this one it is already in stylesheet_link_tag
+@import "./actiontext.css";
+// don't need that either since you don't have that file
+@import "trix/dist/trix";
