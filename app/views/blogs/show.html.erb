@@ -5,4 +5,46 @@
 
 <%= render @blog %>
 
+
+<script>
+    var swiper = new Swiper(".blogCarousel", {
+      slidesPerView: 1,
+      loop: true,
+      spaceBetween: 24,
+      navigation: {
+          prevEl: "#prev",
+          nextEl: "#next"
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      breakpoints: {
+        500: {
+          slidesPerView: 2
+        },
+        900: {
+          slidesPerView: 3,
+        },
+      },
+    });
+
+
+ var swiper = new Swiper(".topOffers", {
+
+      pagination: {
+        el: ".swiper-pagination"
+      },
+      navigation: {
+          prevEl: ".btn-prev",
+          nextEl: ".btn-next"
+      },
+
+      breakpoints: {
+        991: {
+          allowTouchMove: false
+        },
+      },
+    });
+</script>
 </div>

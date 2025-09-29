@@ -16,7 +16,7 @@
           <!-- Single post content -->
           <div class="col-lg-8">
             <div class="nav mb-3">
-              <a class="nav-link text-body-secondary fs-xs text-uppercase p-0" href="#!">Selling strategies</a>
+              <a class="nav-link text-body-secondary fs-xs text-uppercase p-0" href="#!"><%= blog.blog_category.title %></a>
             </div>
             <h1 class="h3 mb-4"><%= blog.title %></h1>
 
@@ -165,20 +165,7 @@
                   <!-- Item -->
                   <article class="card hover-effect-opacity h-100">
                     <div class="card-img-top position-relative bg-body-tertiary overflow-hidden">
-                      <div class="swiper z-2" data-swiper='{
-                        "pagination": {
-                          "el": ".swiper-pagination"
-                        },
-                        "navigation": {
-                          "prevEl": ".btn-prev",
-                          "nextEl": ".btn-next"
-                        },
-                        "breakpoints": {
-                          "991": {
-                            "allowTouchMove": false
-                          }
-                        }
-                      }'>
+                      <div class="swiper topOffers z-2">
                         <a class="swiper-wrapper" href="#!">
                           <div class="swiper-slide">
                             <div class="ratio d-block" style="--fn-aspect-ratio: calc(248 / 362 * 100%)">
@@ -246,20 +233,7 @@
                   <!-- Item -->
                   <article class="card hover-effect-opacity h-100">
                     <div class="card-img-top position-relative bg-body-tertiary overflow-hidden">
-                      <div class="swiper z-2" data-swiper='{
-                        "pagination": {
-                          "el": ".swiper-pagination"
-                        },
-                        "navigation": {
-                          "prevEl": ".btn-prev",
-                          "nextEl": ".btn-next"
-                        },
-                        "breakpoints": {
-                          "991": {
-                            "allowTouchMove": false
-                          }
-                        }
-                      }'>
+                      <div class="swiper z-2 topOffers">
                         <a class="swiper-wrapper" href="#!">
                           <div class="swiper-slide">
                             <div class="ratio d-block" style="--fn-aspect-ratio: calc(248 / 362 * 100%)">
@@ -331,20 +305,7 @@
                   <!-- Item -->
                   <article class="card hover-effect-opacity h-100">
                     <div class="card-img-top position-relative bg-body-tertiary overflow-hidden">
-                      <div class="swiper z-2" data-swiper='{
-                        "pagination": {
-                          "el": ".swiper-pagination"
-                        },
-                        "navigation": {
-                          "prevEl": ".btn-prev",
-                          "nextEl": ".btn-next"
-                        },
-                        "breakpoints": {
-                          "991": {
-                            "allowTouchMove": false
-                          }
-                        }
-                      }'>
+                      <div class="swiper z-2 topOffers">
                         <a class="swiper-wrapper" href="#!">
                           <div class="swiper-slide">
                             <div class="ratio d-block" style="--fn-aspect-ratio: calc(248 / 362 * 100%)">
@@ -435,29 +396,14 @@
           </div>
 
           <!-- Carousel -->
-          <div class="swiper pb-2 pb-md-3 pb-lg-4 pb-xl-5" data-swiper='{
-            "slidesPerView": 1,
-            "spaceBetween": 24,
-            "loop": true,
-            "navigation": {
-              "prevEl": "#prev",
-              "nextEl": "#next"
-            },
-            "breakpoints": {
-              "500": {
-                "slidesPerView": 2
-              },
-              "900": {
-                "slidesPerView": 3
-              }
-            }
-          }'>
+          <div class="swiper blogCarousel pb-2 pb-md-3 pb-lg-4 pb-xl-5">
             <div class="swiper-wrapper">
 
               <!-- Article -->
               <article class="swiper-slide">
                 <a class="ratio d-flex hover-effect-scale rounded overflow-hidden mb-3 mb-sm-4" href="#!" style="--fn-aspect-ratio: calc(300 / 416 * 100%)">
                   <img src="assets/img/blog/v1/01.jpg" class="hover-effect-target" alt="Image">
+                  <%= image_tag((blog.image), class: "hover-effect-target", alt: " ") %>
                 </a>
                 <div class="nav pb-1 mb-2">
                   <a class="nav-link text-body-secondary fs-xs text-uppercase p-0" href="#!">Renting advice</a>

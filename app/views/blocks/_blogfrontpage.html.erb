@@ -1,0 +1,39 @@
+      <!-- Expert advice -->
+    <section class="bg-body-tertiary pt-1 pb-2 py-sm-3 py-md-4 py-lg-5">
+        <div class="container py-5 mb-xxl-3">
+          <div class="d-flex align-items-start justify-content-between gap-4 pb-3 mb-sm-3 mb-lg-4">
+            <h2 class="mb-0">Експертите съветват</h2>
+            <div class="nav">
+              <a class="nav-link position-relative fs-base text-nowrap py-1 px-0" href="<%= blogs_path %>">
+                <span class="hover-effect-underline stretched-link me-1">Виж всички</span>
+                <i class="fi-chevron-right fs-lg"></i>
+              </a>
+            </div>
+          </div>
+          <div class="row row-cols-1 row-cols-lg-2 g-4 gy-sm-5">
+            <% @blogs.each do |blog| %>
+                <!-- Article -->
+                <div class="col d-flex">
+                <article class="hover-effect-scale position-relative d-inline-flex align-items-start mt-3 mt-sm-0">
+                    <div class="flex-sm-shrink-0 bg-body-tertiary rounded overflow-hidden" style="width: 130px">
+                    <div class="ratio hover-effect-target" style="--fn-aspect-ratio: calc(150 / 130 * 100%)">
+                        <img src="assets/img/home/contractors/advice/01.jpg" alt="Image">
+                        <%= image_tag((blog.image), alt: blog.alt_image) %>
+                    </div>
+                    </div>
+                    <div class="ps-3 ps-sm-4 pe-lg-4 pe-xxl-5">
+                    <span class="badge text-body-emphasis bg-body-secondary"><%= blog.blog_category.title %></span>
+                    <h3 class="h5 pt-1 my-2">
+                        <%= link_to blog.title, blog, class: "hover-effect-underline stretched-link"%>
+                    </h3>
+                    <p class="mb-2"><%= blog.sub_title %></p>
+                    <span class="fs-sm text-body-secondary"><%= blog.created_at.strftime(" %H:%M | %d.%m.%Y") %></span>
+                    </div>
+                </article>
+                </div>
+            <% end %>
+            
+
+          </div>
+        </div>
+    </section>

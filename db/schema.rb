@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_29_085645) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_29_142315) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -61,6 +61,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_29_085645) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "blog_categories", force: :cascade do |t|
+    t.string "title"
+    t.string "meta_title"
+    t.text "description"
+    t.string "meta_description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "blogs", force: :cascade do |t|
     t.string "title"
     t.string "sub_title"
@@ -71,6 +80,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_29_085645) do
     t.string "alt_image"
     t.string "source_image"
     t.integer "author_id"
+    t.boolean "fron_page"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
