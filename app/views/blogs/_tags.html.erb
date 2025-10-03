@@ -1,0 +1,9 @@
+              <!-- Tags -->
+              <div class="border-bottom py-3 py-lg-4">
+                <div class="d-flex flex-wrap gap-2 pb-3">
+                <% @blog.tags.each do |tag| %>
+                    <%= link_to tag.title, tag, class: "btn btn-outline-secondary rounded-pill me-1"%>
+
+                <% end %>
+                </div>
+              </div>

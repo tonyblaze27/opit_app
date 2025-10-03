@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resources :blog_categories
+  resources :tags
   mount RailsAdmin::Engine => '/admin', as: 'rails_admin'
   resources :blogs
   get "home/index"

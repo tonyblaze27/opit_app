@@ -1,0 +1,9 @@
+                <!-- Related posts list -->
+                <h3 class="h5 mb-2">Oще по темата</h3>
+                <ul class="nav flex-column gap-0">
+                <% @related.each do |blog| %>
+                  <li class="nav-item">
+                    <%= link_to blog.title, blog, class: "nav-link hover-effect-underline fw-semibold border-bottom px-0 py-3"%>
+                  </li>
+                <% end %>
+                </ul>

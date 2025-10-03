@@ -1,13 +1,21 @@
 class BlogsController < ApplicationController
+  include Pagy::Backend 
   before_action :set_blog, only: %i[ show edit update destroy ]
+
 
   # GET /blogs or /blogs.json
   def index
-    @blogs = Blog.all
+    #@blogs = Blog.all
+    @pagy, @blogs = pagy(Blog.all)
+    @featured = Blog.where(featured: true).last
+    @blogCategories = BlogCategory.where(blogindex: true)
+    @modalCategories = BlogCategory.where(blogindex: [nil, false])
   end
 
   # GET /blogs/1 or /blogs/1.json
   def show
+    @related = Blog.where(blog_category_id: @blog.blog_category).order(created_at: :desc).first(5)
+    @alsoRead = @related
   end
 
   # GET /blogs/new
@@ -60,7 +68,8 @@ class BlogsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_blog
-      @blog = Blog.find(params.expect(:id))
+      #@blog = Blog.find(params.expect(:id))
+      @blog = Blog.friendly.find(params[:id])
     end
 
     # Only allow a list of trusted parameters through.

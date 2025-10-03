@@ -1,4 +1,4 @@
 class BlogCategory < ApplicationRecord
-  has_one_attached :image
-  has_many :blogs
+    extend FriendlyId
+    friendly_id :title, use: :slugged
 end

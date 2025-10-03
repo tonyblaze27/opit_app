@@ -1,5 +1,5 @@
 class HomeController < ApplicationController
   def index
-    @blogs = Blog.where(fron_page: true).last(4)
+    @blogs = Blog.where(fron_page: true).order(created_at: :desc).last(4)
   end
 end

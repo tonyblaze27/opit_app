@@ -1,0 +1,42 @@
+       <!-- Relevant blog posts (carousel) -->
+        <div class="pt-5">
+
+          <!-- Heading + Prev/next buttons -->
+          <div class="d-flex align-items-center justify-content-between pb-3 mb-2 mb-sm-3">
+            <h2 class="h3 mb-0 me-2">Also read</h2>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-icon btn-outline-secondary animate-slide-start rounded-circle me-1" id="prev" aria-label="Prev">
+                <i class="fi-chevron-left fs-lg animate-target"></i>
+              </button>
+              <button type="button" class="btn btn-icon btn-outline-secondary animate-slide-end rounded-circle" id="next" aria-label="Next">
+                <i class="fi-chevron-right fs-lg animate-target"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Carousel -->
+          <div class="swiper blogCarousel pb-2 pb-md-3 pb-lg-4 pb-xl-5">
+            <div class="swiper-wrapper">
+              <% @alsoRead.each do |blog| %>
+
+              <!-- Article -->
+              <article class="swiper-slide">
+                <%= link_to image_tag((blog.image), class: "hover-effect-target", alt: blog.alt_image ), blog, class: "ratio d-flex hover-effect-scale rounded overflow-hidden mb-3 mb-sm-4", style: "--fn-aspect-ratio: calc(300 / 416 * 100%)"%>
+                <div class="nav pb-1 mb-2">
+                  <a class="nav-link text-body-secondary fs-xs text-uppercase p-0" href="#!"><%= blog.blog_category.title %></a>
+                </div>
+                <h3 class="h5 mb-2">
+                  <a class="hover-effect-underline" href="#!"><%= blog.title %></a>
+                </h3>
+                <p class="fs-sm"><%= blog.sub_title %></p>
+                <div class="nav fs-sm gap-3">
+                  <a class="nav-link fw-semibold p-0" href="#!">от <%= blog.author.name %></a>
+                  <span class="text-body-secondary"><%= blog.created_at.strftime(" %H:%M | %d.%m.%Y") %></span>
+                </div>
+              </article>
+
+              <% end %>
+
+            </div>
+          </div>
+        </div>

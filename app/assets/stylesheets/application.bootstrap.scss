@@ -5,3 +5,11 @@
 @import "./actiontext.css";
 // don't need that either since you don't have that file
 @import "trix/dist/trix";
+
+.inter-<uniquifier> {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: <weight>;
+    font-style: normal;
+  }
+  

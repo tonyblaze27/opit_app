@@ -5,8 +5,8 @@
         <!-- Breadcrumb -->
         <nav class="pb-2 pb-sm-3 pb-lg-4" aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="home-real-estate.html">OPIT</a></li>
-            <li class="breadcrumb-item"><a href="blog-layout-v1.html">БЛОГатство</a></li>
+            <li class="breadcrumb-item"><%= link_to "Начало", root_path%></li>
+            <li class="breadcrumb-item"><%= link_to "Блогатство", blogs_path%></li>
             <li class="breadcrumb-item active" aria-current="page"><%= blog.title %></li>
           </ol>
         </nav>
@@ -50,40 +50,8 @@
                 </div>
                 <figcaption class="figure-caption fs-sm"><%= blog.source_image %></figcaption>
               </figure>
-              <h2 class="h5 pt-3 pt-lg-4">1. Captivating perspectives</h2>
-              <p>Drones provide a unique vantage point, capturing stunning aerial views of the property and its surroundings. This allows potential buyers to visualize the layout, landscaping, and neighborhood in a way that traditional ground-level photos cannot convey.</p>
-              <h2 class="h5 pt-3 pt-lg-4">2. Highlighting property features</h2>
-              <p>Drones excel at showcasing expansive properties, emphasizing key features like pools, gardens, and outdoor amenities. Aerial shots provide a comprehensive view, helping buyers understand the property's layout and potential.</p>
-              <h2 class="h5 pt-3 pt-lg-4">3. Showcasing surrounding area</h2>
-              <p>Drone photography extends beyond the property boundaries, offering a glimpse of the surrounding neighborhood, parks, or proximity to landmarks. This broader perspective can influence a buyer's decision by presenting the property in its larger context.</p>
-              <h2 class="h5 pt-3 pt-lg-4">4. Creating a cinematic experience</h2>
-              <p>Drones can capture dynamic, sweeping shots that add a cinematic quality to property videos. This immersive experience can evoke emotion and create a lasting impression, setting your listing apart from others.</p>
-              <h2 class="h5 pt-3 pt-lg-4">5. Emphasizing property size and scale</h2>
-              <p>Drones excel at illustrating the size and scale of a property, particularly for larger estates or expansive landscapes. This helps potential buyers gauge the property's proportions and get a comprehensive understanding of its size.</p>
-              <h2 class="h5 pt-3 pt-lg-4">6. Engaging online presence</h2>
-              <p>In an era where online browsing plays a crucial role in the home-buying process, drone photography enhances your listing's online presence. Eye-catching visuals grab attention, encouraging potential buyers to explore the property further.</p>
-              <h2 class="h5 pt-3 pt-lg-4">7. Demonstrating property connectivity</h2>
-              <p>Drones can showcase a property's proximity to amenities, schools, and transportation hubs. This connectivity is valuable information for buyers looking for a convenient and well-connected living environment.</p>
-              <h2 class="h5 pt-3 pt-lg-4">8. Competitive edge in marketing</h2>
-              <p>As drone technology becomes more accessible, incorporating it into your real estate marketing strategy can give you a competitive edge. Properties with high-quality aerial imagery are more likely to attract attention and stand out in a crowded market.</p>
-              <figure class="figure w-100 pt-3 pt-lg-4 mb-3">
-                <div class="ratio bg-body-tertiary mb-2" style="--fn-aspect-ratio: calc(456 / 856 * 100%)">
-                  <img src="assets/img/blog/v1/single/02.jpg" class="figure-img rounded mb-0" alt="Image">
-                </div>
-                <figcaption class="figure-caption fs-sm">Image source Freepik.com</figcaption>
-              </figure>
-              <h2 class="h5 pt-3 pt-lg-4">Conclusion</h2>
-              <p>Incorporating drone photography into your real estate listings not only adds a touch of innovation but also provides potential buyers with a comprehensive and visually appealing overview of the property. It's an investment that can pay off by making your listings more attractive and memorable in the eyes of prospective buyers. So why settle for a worm's-eye view when you can soar above the competition with drone photography?</p>
-
-              <!-- Tags -->
-              <div class="border-bottom py-3 py-lg-4">
-                <div class="d-flex flex-wrap gap-2 pb-3">
-                  <a class="btn btn-outline-secondary rounded-pill me-1" href="#!">Real estate</a>
-                  <a class="btn btn-outline-secondary rounded-pill me-1" href="#!">Drones</a>
-                  <a class="btn btn-outline-secondary rounded-pill me-1" href="#!">Selling property</a>
-                </div>
-              </div>
-
+              <%== blog.body %>
+              <%= render 'tags' %>
               <!-- Author -->
               <div class="border-bottom py-3">
                 <div class="py-3">
@@ -111,27 +79,12 @@
           <aside class="col-lg-4 col-xl-3 offset-xl-1">
             <div class="offcanvas-lg offcanvas-end ps-lg-4 ps-xl-0" id="blogSidebar">
               <div class="offcanvas-header border-bottom py-3">
-                <h3 class="h5 offcanvas-title">Sidebar</h3>
+                <h3 class="h5 offcanvas-title">Виж още</h3>
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#blogSidebar" aria-label="Close"></button>
               </div>
               <div class="offcanvas-body d-block">
 
-                <!-- Related posts list -->
-                <h3 class="h5 mb-2">Related posts</h3>
-                <ul class="nav flex-column gap-0">
-                  <li class="nav-item">
-                    <a class="nav-link hover-effect-underline fw-semibold border-bottom px-0 py-3" href="#!">Top tips for first-time home buyers</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link hover-effect-underline fw-semibold border-bottom px-0 py-3" href="#!">Maximizing your home's value with effective selling strategies</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link hover-effect-underline fw-semibold border-bottom px-0 py-3" href="#!">2024 real estate market trends every buyer and seller should know</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link hover-effect-underline fw-semibold px-0 py-3" href="#!">Home improvement projects that increase property value</a>
-                  </li>
-                </ul>
+              <%= render 'relatedposts' %>
 
                 <!-- Subscription -->
                 <div class="card bg-body-tertiary border-0 mt-4">
@@ -379,119 +332,7 @@
         </div>
 
 
-        <!-- Relevant blog posts (carousel) -->
-        <div class="pt-5">
-
-          <!-- Heading + Prev/next buttons -->
-          <div class="d-flex align-items-center justify-content-between pb-3 mb-2 mb-sm-3">
-            <h2 class="h3 mb-0 me-2">Also read</h2>
-            <div class="d-flex gap-2">
-              <button type="button" class="btn btn-icon btn-outline-secondary animate-slide-start rounded-circle me-1" id="prev" aria-label="Prev">
-                <i class="fi-chevron-left fs-lg animate-target"></i>
-              </button>
-              <button type="button" class="btn btn-icon btn-outline-secondary animate-slide-end rounded-circle" id="next" aria-label="Next">
-                <i class="fi-chevron-right fs-lg animate-target"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Carousel -->
-          <div class="swiper blogCarousel pb-2 pb-md-3 pb-lg-4 pb-xl-5">
-            <div class="swiper-wrapper">
-
-              <!-- Article -->
-              <article class="swiper-slide">
-                <a class="ratio d-flex hover-effect-scale rounded overflow-hidden mb-3 mb-sm-4" href="#!" style="--fn-aspect-ratio: calc(300 / 416 * 100%)">
-                  <img src="assets/img/blog/v1/01.jpg" class="hover-effect-target" alt="Image">
-                  <%= image_tag((blog.image), class: "hover-effect-target", alt: " ") %>
-                </a>
-                <div class="nav pb-1 mb-2">
-                  <a class="nav-link text-body-secondary fs-xs text-uppercase p-0" href="#!">Renting advice</a>
-                </div>
-                <h3 class="h5 mb-2">
-                  <a class="hover-effect-underline" href="#!">What to know when renting an apartment</a>
-                </h3>
-                <p class="fs-sm">It is quite difficult to find a good apartment for long-term rent in large cities. In addition, potential tenants can face prob...</p>
-                <div class="nav fs-sm gap-3">
-                  <a class="nav-link fw-semibold p-0" href="#!">by Cody Fisher</a>
-                  <span class="text-body-secondary">July 09, 2024</span>
-                </div>
-              </article>
-
-              <!-- Article -->
-              <article class="swiper-slide">
-                <a class="ratio d-flex hover-effect-scale rounded overflow-hidden mb-3 mb-sm-4" href="#!" style="--fn-aspect-ratio: calc(300 / 416 * 100%)">
-                  <img src="assets/img/blog/v1/02.jpg" class="hover-effect-target" alt="Image">
-                </a>
-                <div class="nav pb-1 mb-2">
-                  <a class="nav-link text-body-secondary fs-xs text-uppercase p-0" href="#!">Investment advice</a>
-                </div>
-                <h3 class="h5 mb-2">
-                  <a class="hover-effect-underline" href="#!">Types of luxury housing</a>
-                </h3>
-                <p class="fs-sm">What luxury housing is clear to every person. Housing characterized by increased comfort, interior, quality and ma...</p>
-                <div class="nav fs-sm gap-3">
-                  <a class="nav-link fw-semibold p-0" href="#!">by Kristin Watson</a>
-                  <span class="text-body-secondary">June 26, 2024</span>
-                </div>
-              </article>
-
-              <!-- Article -->
-              <article class="swiper-slide">
-                <a class="ratio d-flex hover-effect-scale rounded overflow-hidden mb-3 mb-sm-4" href="#!" style="--fn-aspect-ratio: calc(300 / 416 * 100%)">
-                  <img src="assets/img/blog/v1/03.jpg" class="hover-effect-target" alt="Image">
-                </a>
-                <div class="nav pb-1 mb-2">
-                  <a class="nav-link text-body-secondary fs-xs text-uppercase p-0" href="#!">Home improvement</a>
-                </div>
-                <h3 class="h5 mb-2">
-                  <a class="hover-effect-underline" href="#!">How to modernize your home on a budget</a>
-                </h3>
-                <p class="fs-sm">Modernizing your home doesn't have to break the bank. Here are some budget-friendly tips to give your living space a mo...</p>
-                <div class="nav fs-sm gap-3">
-                  <a class="nav-link fw-semibold p-0" href="#!">by Darrell Steward</a>
-                  <span class="text-body-secondary">May 13, 2024</span>
-                </div>
-              </article>
-
-              <!-- Article -->
-              <article class="swiper-slide">
-                <a class="ratio d-flex hover-effect-scale rounded overflow-hidden mb-3 mb-sm-4" href="#!" style="--fn-aspect-ratio: calc(300 / 416 * 100%)">
-                  <img src="assets/img/blog/v1/07.jpg" class="hover-effect-target" alt="Image">
-                </a>
-                <div class="nav pb-1 mb-2">
-                  <a class="nav-link text-body-secondary fs-xs text-uppercase p-0" href="#!">Home improvement</a>
-                </div>
-                <h3 class="h5 mb-2">
-                  <a class="hover-effect-underline" href="#!">When is the right time to downsize home?</a>
-                </h3>
-                <p class="fs-sm">Deciding when to downsize your home is a personal choice that depends on various factors. Here are some common...</p>
-                <div class="nav fs-sm gap-3">
-                  <a class="nav-link fw-semibold p-0" href="#!">by Darrell Steward</a>
-                  <span class="text-body-secondary">March 29, 2024</span>
-                </div>
-              </article>
-
-              <!-- Article -->
-              <article class="swiper-slide">
-                <a class="ratio d-flex hover-effect-scale rounded overflow-hidden mb-3 mb-sm-4" href="#!" style="--fn-aspect-ratio: calc(300 / 416 * 100%)">
-                  <img src="assets/img/blog/v1/08.jpg" class="hover-effect-target" alt="Image">
-                </a>
-                <div class="nav pb-1 mb-2">
-                  <a class="nav-link text-body-secondary fs-xs text-uppercase p-0" href="#!">Interior design</a>
-                </div>
-                <h3 class="h5 mb-2">
-                  <a class="hover-effect-underline" href="#!">7 tips for achieving maximum coziness</a>
-                </h3>
-                <p class="fs-sm">Creating a cozy atmosphere in your home is a delightful way to enhance comfort and relaxation. Here are seven tips to...</p>
-                <div class="nav fs-sm gap-3">
-                  <a class="nav-link fw-semibold p-0" href="#!">by Bessie Cooper</a>
-                  <span class="text-body-secondary">March 10, 2024</span>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
+      <%= render 'alsoread' %>
       </div>
     </main>
 

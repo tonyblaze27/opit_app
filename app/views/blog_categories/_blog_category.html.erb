@@ -1,0 +1,83 @@
+<div id="<%= dom_id blog_category %>">
+<%= render 'blocks/navbar' %>
+
+<main class="content-wrapper">
+<h1 class="display-4 text-center pb-2 pb-md-0 mb-4 mb-md-5"><%= @blog_category.title %></h1>
+
+      <!-- Featured post -->
+      <section class="container pb-5 mb-1 mb-md-2 mb-md-3 mb-lg-4">
+      <hr/>
+        <div class="bg-body-tertiary rounded overflow-hidden">
+          <div class="row row-cols-1 row-cols-sm-2 g-0">
+            <div class="col position-relative" style="min-height: 220px">
+              <%= link_to image_tag((@featured.image), class: "hover-effect-target position-absolute top-0 start-0 w-100 h-100 object-fit-cover", alt: @featured.alt_image), @featured, class: "hover-effect-scale position-absolute top-0 start-0 w-100 h-100 overflow-hidden"%>
+            </div>
+            <div class="col p-4 p-md-5">
+              <div class="p-sm-2 p-md-0 p-lg-2 p-xl-4 p-xxl-5">
+                <div class="nav mb-3">
+                  <a class="nav-link fs-xs text-uppercase p-0" href="#!"><%= @featured.blog_category.title %></a>
+                </div>
+                <h1><%= @featured.title %></h1>
+                <p class="pb-sm-1 pb-md-2 pb-lg-3 pb-xl-0 mb-4 mb-xl-5"><%= @featured.sub_title %></p>
+                <%= link_to "Прочети", @featured, class: "btn btn-lg btn-dark"%>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <%= render 'blogs/categories' %>
+
+          <!-- Posts grid -->
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 gy-5">
+          <% @blogs.each do |blog|%>
+            <!-- Article -->
+            <article class="col mb-xl-2">
+              <%= link_to image_tag((blog.image), class: "hover-effect-target", alt: blog.alt_image), blog, class: "ratio d-flex hover-effect-scale rounded overflow-hidden mb-3 mb-sm-4", style: "--fn-aspect-ratio: calc(300 / 416 * 100%)"%>
+              <div class="nav pb-1 mb-2">
+                <a class="nav-link text-body-secondary fs-xs text-uppercase p-0" href="#!"><%= blog.blog_category.title %></a>
+              </div>
+              <h3 class="h5 mb-2">
+                <a class="hover-effect-underline" href="blog-single-v1.html"><%= blog.title%></a>
+              </h3>
+              <p class="fs-sm"><%= blog.sub_title%></p>
+              <div class="nav fs-sm gap-3">
+                <a class="nav-link fw-semibold p-0" href="#!"><%= blog.author.name%></a>
+                <span class="text-body-secondary"><%= blog.created_at.strftime(" %H:%M | %d.%m.%Y") %></span>
+              </div>
+            </article>
+          <% end %>
+          </div>
+
+          <!-- Pagination -->
+          <nav class="pt-5" aria-label="Pagination">
+            <ul class="pagination pagination-lg justify-content-center">
+              <li class="page-item active" aria-current="page">
+                <span class="page-link">
+                  1
+                  <span class="visually-hidden">(current)</span>
+                </span>
+              </li>
+              <li class="page-item">
+                <a class="page-link" href="#!">2</a>
+              </li>
+              <li class="page-item">
+                <a class="page-link" href="#!">3</a>
+              </li>
+              <li class="page-item">
+                <a class="page-link" href="#!">4</a>
+              </li>
+              <li class="page-item">
+                <span class="page-link pe-none">...</span>
+              </li>
+              <li class="page-item">
+                <a class="page-link" href="#!">8</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+<%= render 'blogs/indexmodal' %>
+<%= render 'blocks/footer' %>
+</div>

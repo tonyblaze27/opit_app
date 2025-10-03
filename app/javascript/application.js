@@ -2,24 +2,8 @@
 import "@hotwired/turbo-rails"
 import "controllers"
 import * as bootstrap from "bootstrap"
-
-const swiper = new Swiper('.', {
-     
-    // If we need pagination
-
-    // Navigation arrows
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
-    },
-  
-    // And if we need scrollbar
-    scrollbar: {
-      el: '.swiper-scrollbar',
-    },
-  });
-
-
-
 import "trix"
 import "@rails/actiontext"
+import Choices from "choices.js"
+import "simplebar"
+

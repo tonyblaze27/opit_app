@@ -1,0 +1,28 @@
+    <!-- Categories modal -->
+    <div class="modal fade" id="categoriesModal" tabindex="-1" role="dialog">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Категории</h5>
+            <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <ul class="nav nav-pills gap-2">
+              <li class="nav-item d-md-none me-1">
+                <a class="nav-link active" aria-current="page" href="#!">Всички</a>
+              </li>
+              <% @blogCategories.each do |category|%>
+              <li class="nav-item d-md-none me-1">
+                <%= link_to category.title, category, class: "nav-link"%>
+              </li>
+              <% end %>
+              <% @modalCategories.each do |category|%>
+              <li class="nav-item me-1">
+                <%= link_to category.title, category, class: "nav-link"%>
+              </li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>

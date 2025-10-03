@@ -68,3 +68,7 @@ end
  gem 'rails_admin', '~> 3.0', github: "railsadminteam/rails_admin", branch: "master"
 #gem 'bootstrap', '~> 5.3', '>= 5.3.5'
 gem "cssbundling-rails"
+gem 'faker'
+gem 'friendly_id', '~> 5.5.0'
+gem 'babosa'
+gem 'pagy', '~> 9.3' # omit patch digit
