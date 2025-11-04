@@ -71,4 +71,4 @@ gem "cssbundling-rails"
 gem 'faker'
 gem 'friendly_id', '~> 5.5.0'
 gem 'babosa'
-gem 'pagy', '~> 9.3' # omit patch digit
+gem 'pagy', '~> 43.0' # omit patch digit
